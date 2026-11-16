@@ -10,5 +10,6 @@
 #include "utilities.h"
 #include "weatherClick.h"
 #include "SPI.h"
+#include "I2C.h"
 
 #endif 

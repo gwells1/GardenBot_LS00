@@ -18,6 +18,10 @@
 #define SPI_SCK         (uint32_t)1U << 9U             //PIN PA09
 #define SPI_SS          (uint32_t)1U << 10U            //PIN PA10
 
+//I2C Pin Definitions [SERCOM2]
+#define I2C_SDA         (uint32_t)1U << 12              //PIN PA12
+#define I2C_SCL         (uint32_t)1U << 13              //PIN PA13
+
 void init_system(void);
 void init_ports(void);
 void init_OSCCTRL(void);

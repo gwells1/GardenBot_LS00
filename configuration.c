@@ -254,6 +254,12 @@ void init_GCLK(){
     //wait for synchronization
     while((GCLK_REGS->GCLK_PCHCTRL[18] & GCLK_PCHCTRL_CHEN_Msk) != GCLK_PCHCTRL_CHEN_Msk);
 
+        //Enable peripheral channel for SERCOM2 on GCLK0
+    GCLK_REGS->GCLK_PCHCTRL[19] = GCLK_PCHCTRL_WRTLOCK(0x0U) | GCLK_PCHCTRL_CHEN(0x0U) | GCLK_PCHCTRL_CHEN_Msk;
+
+    //wait for synchronization
+    while((GCLK_REGS->GCLK_PCHCTRL[19] & GCLK_PCHCTRL_CHEN_Msk) != GCLK_PCHCTRL_CHEN_Msk);
+
     //Enable peripheral channel for SERCOM3 on GCLK0
     GCLK_REGS->GCLK_PCHCTRL[20] = GCLK_PCHCTRL_WRTLOCK(0x0U) | GCLK_PCHCTRL_CHEN(0x0U) | GCLK_PCHCTRL_CHEN_Msk;
 
@@ -270,17 +276,19 @@ void init_ports(){
     //PORT_REGS->GROUP[0].PORT_OUT = SW_PIN; // Set switch pin high (pull-up)
     PORT_REGS->GROUP[1].PORT_PINCFG[8] = (uint8_t)0x1UL; //Configure port control to enable the peripheral multiplexer on PB8 [USART_TX_PIN]
     PORT_REGS->GROUP[1].PORT_PINCFG[9] = (uint8_t)0x1UL; //Configure port control to enable the peripheral multiplexer on PB9 [USART_RX_PIN]
-    PORT_REGS->GROUP[0].PORT_PINCFG[11] = (uint8_t)0x1UL; //Configure port control to enable the peripheral multiplexer on PA11 [SPI_SDI]
     PORT_REGS->GROUP[0].PORT_PINCFG[8] = (uint8_t)0x1UL; //Configure port control to enable the peripheral multiplexer on PA08 [SPI_SDO]
     PORT_REGS->GROUP[0].PORT_PINCFG[9] = (uint8_t)0x1UL; //Configure port control to enable the peripheral multiplexer on PA09 [SPI_SCK]
-    //PORT_REGS->GROUP[0].PORT_PINCFG[10] = (uint8_t)0x1UL; //Configure port control to enable the peripheral multiplexer on PA10 [SPI_SS]
     PORT_REGS->GROUP[0].PORT_PINCFG[10] = (uint8_t)0x0UL; // Configure port control SPI Chip Select on, no pullup, enableoutput buffer: PA10 [SPI_SS]
+    PORT_REGS->GROUP[0].PORT_PINCFG[11] = (uint8_t)0x1UL; //Configure port control to enable the peripheral multiplexer on PA11 [SPI_SDI]
+    PORT_REGS->GROUP[0].PORT_PINCFG[12] = (uint8_t)0x1UL; //Configure port control to enable the peripheral multiplexer on PA12 [I2C_XXX]
+    PORT_REGS->GROUP[0].PORT_PINCFG[13] = (uint8_t)0x1UL; //Configure port control to enable the peripheral multiplexer on PA12 [I2C_XXX]
     PORT_REGS->GROUP[0].PORT_PINCFG[23] = (uint8_t)0x6UL; // Configure port control for switch, enable internal pullup, enable input buffer 
     PORT_REGS->GROUP[0].PORT_PINCFG[15] = (uint8_t)0x0UL; // Configure port control for LED, no pullup, enable output buffer
     //Figure out how to configure the ports for peripheral operation
     PORT_REGS->GROUP[1].PORT_PMUX[4] = (uint8_t)0x33UL; //Configure PB8 and PB9 for peripheral function D (SERCOM_ALT)
     PORT_REGS->GROUP[0].PORT_PMUX[4] = (uint8_t)0x22UL;   //Configure PA8 and PA9 for peripheral function C (SERCOM)
     PORT_REGS->GROUP[0].PORT_PMUX[5] = (uint8_t)0x20UL;   //Configure PA11 for peripheral function C (SERCOM)
+    PORT_REGS->GROUP[0].PORT_PMUX[5] = (uint8_t)0x22UL;   //Configure PA12 and PA13 for peripheral function C (SERCOM)
     //PORT_REGS->GROUP[0].PORT_WRCONFIG =  PORT_WRCONFIG_HWSEL(0x0UL) | PORT_WRCONFIG_WRPINCFG(0x1UL) | PORT_WRCONFIG_WRPMUX(0x2UL) | PORT_WRCONFIG_PMUXEN(0x1UL) | PORT_WRCONFIG_PINMASK(0x8UL); 
     PORT_REGS->GROUP[0].PORT_OUTSET |= LED_PIN | SPI_SS; // Turn off LED (active low)
 }

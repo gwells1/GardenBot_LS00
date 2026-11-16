@@ -16,6 +16,7 @@ foreach(source_file ${GardenBot_LS00_default_default_XC32_FILE_TYPE_assembleWith
 endforeach()
 
 set(GardenBot_LS00_default_default_XC32_FILE_TYPE_compile
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../../I2C.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../SPI.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../configuration.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../main.c"

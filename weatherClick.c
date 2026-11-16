@@ -162,8 +162,8 @@ void calc_wClick_temp(void){
     //var1 = ((((temp_raw.raw >> 3) - ((uint32_t)digT1<<1))) * ((uint32_t)digT2)) >> 11;
     //var2 = (((((temp_raw.raw >> 4) - ((uint32_t)digT1)) * ((temp_raw.raw>>4) - (uint32_t)digT1))));
     t_fine = (int32_t)(var1 + var2);
-    //T = (var1 + var2) / 5120.0;
-    T = t_fine / 5120.0;
+    T = (var1 + var2) / 5120.0;
+    //T = t_fine / 5120.0;
     //T = (t_fine * 5 + 128) >> 8;
 }
 
