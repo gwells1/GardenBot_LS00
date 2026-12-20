@@ -3,6 +3,7 @@ include("${CMAKE_CURRENT_LIST_DIR}/file.cmake")
 
 set(GardenBot_LS00_default_library_list )
 
+set(OUTPUT_SUFFIX elf)
 # Handle files with suffix s, for group default-XC32
 if(GardenBot_LS00_default_default_XC32_FILE_TYPE_assemble)
 add_library(GardenBot_LS00_default_default_XC32_assemble OBJECT ${GardenBot_LS00_default_default_XC32_FILE_TYPE_assemble})

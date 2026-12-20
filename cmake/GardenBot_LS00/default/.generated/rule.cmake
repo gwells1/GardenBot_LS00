@@ -77,6 +77,7 @@ function(GardenBot_LS00_default_bin2hex_rule target)
     add_custom_target(
         GardenBot_LS00_default_Bin2Hex ALL
         COMMAND ${MP_BIN2HEX} ${GardenBot_LS00_default_image_name}
+        DEPENDS "${GardenBot_LS00_default_output_dir}/${GardenBot_LS00_default_image_name}"
         WORKING_DIRECTORY ${GardenBot_LS00_default_output_dir}
         BYPRODUCTS "${GardenBot_LS00_default_output_dir}/${GardenBot_LS00_default_image_base_name}.hex"
         COMMENT "Convert build file to .hex")

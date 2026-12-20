@@ -5,7 +5,7 @@
         "gdb",
         "mplab-core-da"
     ],
-    "mplab.clangd.compileCommandsDir": "${workspaceFolder}\\_build\\GardenBot_LS00\\default",
+    "mplab.clangd.compileCommandsDir": "${workspaceFolder}/_build/GardenBot_LS00/default",
     "mplab.clangd.arguments": [
         "--header-insertion=never"
     ],

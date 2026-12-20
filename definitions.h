@@ -11,5 +11,6 @@
 #include "weatherClick.h"
 #include "SPI.h"
 #include "I2C.h"
+#include "SSD1780_disp.h"
 
 #endif 
